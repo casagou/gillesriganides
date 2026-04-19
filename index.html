@@ -5,13 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>L'Alchimie du Soi — Gilles Riganides</title>
     <meta name="description" content="Transmission énergétique, connaissance de Soi et accompagnement, par Gilles Riganides. Depuis 1994 à Vence. 1 650 alchimistes en chemin.">
+
+    <!-- Favicons -->
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://lalchimiedusoi.com/">
+    <meta property="og:title" content="L'Alchimie du Soi — Gilles Riganides">
+    <meta property="og:description" content="Transmission énergétique, connaissance de Soi et accompagnement, par Gilles Riganides. Depuis 1994 à Vence. 1 650 alchimistes en chemin.">
+    <meta property="og:image" content="og-image.jpg">
+    <meta property="og:locale" content="fr_FR">
+    <meta property="og:site_name" content="L'Alchimie du Soi">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="L'Alchimie du Soi — Gilles Riganides">
+    <meta name="twitter:description" content="Transmission énergétique, connaissance de Soi et accompagnement, par Gilles Riganides. Depuis 1994 à Vence. 1 650 alchimistes en chemin.">
+    <meta name="twitter:image" content="og-image.jpg">
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<div class="preview-banner">
-    Maquette v4 · <em>L'Alchimie du Soi</em> · pour revue avec Gilles et Julien
-</div>
 
 <!-- NAVIGATION -->
 <nav class="nav">
@@ -272,11 +289,27 @@
         <span class="eyebrow">La lettre</span>
         <h2>Reçois les écrits <em>de Gilles</em>, chaque mois.</h2>
         <p class="lead">Réflexions, pratiques, annonces des prochains ateliers. Une parole rare, jamais envahissante.</p>
-        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Inscription simulée — sur le vrai site, ceci s\\'enregistre dans Systeme.io.');">
-            <input type="email" placeholder="ton@email.com" required>
+        <form id="newsletter-form" class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+            <input id="nl-email" type="email" placeholder="ton@email.com" required>
             <button type="submit" class="btn btn-gold">Je m'inscris →</button>
         </form>
+        <div id="newsletter-success" style="display: none; margin-top: 24px; padding: 20px; background: rgba(212, 185, 130, 0.1); border: 1px solid rgba(212, 185, 130, 0.3); border-radius: 2px; max-width: 480px; margin-left: auto; margin-right: auto;">
+            <p style="color: var(--gold-light); font-family: var(--serif); font-style: italic; font-size: 1.1rem; margin: 0;">Merci. Ton inscription est bien prise en compte.</p>
+            <p style="color: rgba(245, 239, 229, 0.7); font-size: 0.85rem; margin-top: 8px; font-style: italic;">Tu recevras bientôt les prochains écrits de Gilles.</p>
+        </div>
     </div>
+    <script>
+    function subscribeNewsletter(e) {
+        e.preventDefault();
+        var email = document.getElementById('nl-email').value;
+        // Pour l'instant : simple redirection WhatsApp à Gilles pour qu'il ajoute l'email manuellement
+        // À remplacer par l'intégration Systeme.io dès que prête
+        var text = "Bonjour Gilles, je souhaite recevoir ta lettre mensuelle. Mon email : " + email;
+        window.open('https://wa.me/33616101355?text=' + encodeURIComponent(text), '_blank');
+        document.getElementById('newsletter-form').style.display = 'none';
+        document.getElementById('newsletter-success').style.display = 'block';
+    }
+    </script>
 </section>
 
 <!-- CTA FINAL — Prêt à commencer ? -->
@@ -327,7 +360,7 @@
     </div>
     <div class="footer-bottom">
         <span>© 2026 L'Alchimie du Soi · Gilles Riganides</span>
-        <span>Mentions légales · CGV · Vie privée</span>
+        <span><a href="mentions-legales.html">Mentions légales</a> · <a href="cgv.html">CGV</a> · <a href="confidentialite.html">Vie privée</a></span>
     </div>
 </footer>
 
